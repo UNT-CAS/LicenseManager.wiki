@@ -1,5 +1,5 @@
-I decided to implement this via a Scheduled Task that we create via a GPP.
-In order to make this *just work* on any computer that get's the GPO, we need this to automatically install, update, and run.
+I decided to implement this via a Scheduled Task that we create via a GPO/GPP.
+In order to make this *just works* on any computer that gets the GPP, we need this to automatically install, update, and run.
 Here's the script I came up with to do just that:
 
 ```powershell
