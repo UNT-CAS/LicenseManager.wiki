@@ -21,5 +21,5 @@ Of course, we need to turn that into a suitable command for use in a run command
 So we make it a one-liner and call it like so:
 
 ```cmd
-powershell.exe -W H -Ex B -NoP -NonI "$lm = 'LicenseManager'; $lmm = Get-Module $lm -ListAvailable; $flm = Find-Module $lm; if (-not $lmm) { Install-PackageProvider -Name 'NuGet' -MinimumVersion '2.8.5.201' -Force; Install-Module $lm -Force; } elseif ($lmm.Version -ne $flm.Version) { Update-Module $lm -Force; Get-Module $lm -ListAvailable | Where-Object { $_.Version -ne $flm.Version } | ForEach-Object { Uninstall-Module -Name $_.Name -RequiredVersion $_.Version -Force }; }; Import-Module $lm -Force; Invoke-LicenseManager"
+powershell.exe -W H -Ex Bypass -NoP -NonI "$lm = 'LicenseManager'; $lmm = Get-Module $lm -ListAvailable; $flm = Find-Module $lm; if (-not $lmm) { Install-PackageProvider -Name 'NuGet' -MinimumVersion '2.8.5.201' -Force; Install-Module $lm -Force; } elseif ($lmm.Version -ne $flm.Version) { Update-Module $lm -Force; Get-Module $lm -ListAvailable | Where-Object { $_.Version -ne $flm.Version } | ForEach-Object { Uninstall-Module -Name $_.Name -RequiredVersion $_.Version -Force }; }; Import-Module $lm -Force; Invoke-LicenseManager"
 ```
